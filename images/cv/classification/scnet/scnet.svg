@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="494" viewBox="0 0 1200 494"
+     role="img" aria-labelledby="title desc">
+  <title id="title">SCNet-50 分类网络与 SCBottleneck 残差块</title>
+  <desc id="desc">输入经卷积和最大池化后依次通过四个阶段，分别包含 3、4、6、3 个残差块。
+    图下方以 layer2 的第二个块为例，两个独立的 1×1 卷积分别接普通卷积和自校准卷积，
+    两路输出沿通道拼接，再经 1×1 卷积与输入相加，最后通过 ReLU。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#40546b"/>
+    </marker>
+    <style>
+      text { font-family: "Liberation Sans", Arial, sans-serif; fill: #172f49; font-size: 19px; text-anchor: middle; }
+      .heading { font-size: 26px; font-weight: bold; text-anchor: start; }
+      .note { font-size: 18px; fill: #465d73; text-anchor: end; }
+      .name { font-weight: bold; font-size: 21px; }
+      .shape { fill: #3b526b; font-size: 18px; }
+      .stage { fill: #e6f5f1; stroke: #428c81; }
+      .op { fill: #edf4fc; stroke: #799aba; }
+      .tensor { fill: #f5f7fa; stroke: #9eafc2; }
+      .sc { fill: #fff3d9; stroke: #ce8a21; }
+      .flow { fill: none; stroke: #40546b; stroke-width: 2.2; stroke-linejoin: round; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="494" fill="white"/>
+
+  <text x="24" y="39" class="heading">SCNet-50</text>
+  <text x="1176" y="39" class="note">Output shape  ·  C × H × W</text>
+  <g stroke-width="1.6">
+    <rect x="24" y="64" width="136" height="88" rx="8" class="tensor"/>
+    <rect x="190" y="64" width="136" height="88" rx="8" class="op"/>
+    <rect x="356" y="64" width="136" height="88" rx="8" class="stage"/>
+    <rect x="522" y="64" width="136" height="88" rx="8" class="stage"/>
+    <rect x="688" y="64" width="148" height="88" rx="8" class="stage"/>
+    <rect x="866" y="64" width="136" height="88" rx="8" class="stage"/>
+    <rect x="1032" y="64" width="144" height="88" rx="8" class="op"/>
+  </g>
+  <g>
+    <text x="92" y="100" class="name">RGB input</text>
+    <text x="92" y="130" class="shape">3 × 224 × 224</text>
+    <text x="258" y="100" class="name">Stem</text>
+    <text x="258" y="130" class="shape">64 × 56 × 56</text>
+    <text x="424" y="100" class="name">layer1 × 3</text>
+    <text x="424" y="130" class="shape">256 × 56 × 56</text>
+    <text x="590" y="100" class="name">layer2 × 4</text>
+    <text x="590" y="130" class="shape">512 × 28 × 28</text>
+    <text x="762" y="100" class="name">layer3 × 6</text>
+    <text x="762" y="130" class="shape">1024 × 14 × 14</text>
+    <text x="934" y="100" class="name">layer4 × 3</text>
+    <text x="934" y="130" class="shape">2048 × 7 × 7</text>
+    <text x="1104" y="100" class="name">GAP + FC</text>
+    <text x="1104" y="130" class="shape">1000 logits</text>
+  </g>
+  <g class="flow">
+    <path d="M161 108 H187"/><path d="M327 108 H353"/><path d="M493 108 H519"/>
+    <path d="M659 108 H685"/><path d="M837 108 H863"/><path d="M1003 108 H1029"/>
+  </g>
+
+  <path d="M24 181 H1176" stroke="#cedae4" stroke-width="1.5"/>
+  <text x="24" y="221" class="heading">SCBottleneck</text>
+  <text x="1176" y="221" class="note">layer2[1]  ·  stride 1</text>
+  <text x="583" y="259" class="shape">Identity shortcut</text>
+  <path class="flow" d="M184 380 V272 H979 V353"/>
+  <g stroke-width="1.6">
+    <rect x="24" y="342" width="136" height="76" rx="8" class="tensor"/>
+    <rect x="214" y="294" width="146" height="76" rx="8" class="op"/>
+    <rect x="214" y="390" width="146" height="76" rx="8" class="op"/>
+    <rect x="400" y="294" width="178" height="76" rx="8" class="op"/>
+    <rect x="400" y="390" width="178" height="76" rx="8" class="sc"/>
+    <rect x="628" y="328" width="130" height="104" rx="8" class="stage"/>
+    <rect x="796" y="342" width="124" height="76" rx="8" class="op"/>
+    <circle cx="979" cy="380" r="23" fill="white" stroke="#40546b" stroke-width="2"/>
+    <rect x="1040" y="342" width="136" height="76" rx="8" class="tensor"/>
+  </g>
+  <text x="92" y="373" class="name">Input</text>
+  <text x="92" y="401" class="shape">512 × 28 × 28</text>
+  <text x="287" y="325" class="name">1 × 1 Conv</text>
+  <text x="287" y="353" class="shape">BN + ReLU</text>
+  <text x="287" y="421" class="name">1 × 1 Conv</text>
+  <text x="287" y="449" class="shape">BN + ReLU</text>
+  <text x="489" y="325" class="name">3 × 3 Conv</text>
+  <text x="489" y="353" class="shape">BN + ReLU</text>
+  <text x="489" y="421" class="name">SCConv</text>
+  <text x="489" y="449" class="shape">ReLU</text>
+  <text x="693" y="373" class="name">Concat</text>
+  <text x="693" y="401" class="shape">128 × 28 × 28</text>
+  <text x="858" y="373" class="name">1 × 1 Conv</text>
+  <text x="858" y="401" class="shape">BN</text>
+  <path d="M968 380 H990 M979 369 V391" stroke="#172f49" stroke-width="3"/>
+  <text x="1108" y="373" class="name">ReLU</text>
+  <text x="1108" y="401" class="shape">512 × 28 × 28</text>
+  <g class="flow">
+    <path d="M161 380 H184 V332 H211"/><path d="M184 380 V428 H211"/>
+    <path d="M361 332 H397"/><path d="M361 428 H397"/>
+    <path d="M579 332 H602 V354 H625"/><path d="M579 428 H602 V406 H625"/>
+    <path d="M759 380 H793"/><path d="M921 380 H953"/><path d="M1003 380 H1037"/>
+  </g>
+  <circle cx="184" cy="332" r="4" fill="#40546b"/>
+</svg>
